@@ -1,0 +1,20 @@
+NOUMENON II: local launch
+=========================
+The page is static. No server-side code.
+
+  unzip noumenon-ii-public.zip
+  cd noumenon-ii
+  python3 -m http.server 8000
+  # open http://localhost:8000/
+
+Opening index.html straight from disk usually works too, but some browsers restrict
+WebCrypto or downloads on file:// pages. Use the local server if anything looks inert.
+
+Needs a modern browser: WebCrypto and DecompressionStream
+(Chrome/Edge 80+, Firefox 113+, Safari 16.4+).
+
+Chamber V contains a time-lock (a long chain of big-number squarings). The page can run it for you in the
+background; it takes roughly 5 to 20 minutes depending on the machine, keeps its progress, and can be paused.
+Keep the tab open while it runs.
+
+Publishing (GitHub Pages or anywhere static): upload exactly the files in this folder.

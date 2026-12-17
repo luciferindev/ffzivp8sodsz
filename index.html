@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOUMENON II</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>NOUMENON</h1>
+  <p class="sub">II &middot; the antinomy</p>
+
+  <p>Every observation was made by someone, from somewhere.<br>
+  Below is an image. It has a margin, and the margin has a compass with four empty seats.<br>
+  It is not only an image.</p>
+
+  <img class="veil" src="veil.png" alt="A field of slow colour. In the margin below it, a compass: four empty seats labelled N at the top, E at the right, S at the bottom, W at the left.">
+
+  <p>There is a door. It wants a word, or sometimes a sentence.<br>
+  Some doors want more than one key. Nobody will tell you whether you are close.</p>
+
+  <p class="rem">Case, punctuation and repeated spaces are ignored. Word breaks are not.
+  Hints are optional, one rung at a time. Progress is kept in this browser only.</p>
+
+  <div id="pubhints"><button type="button" id="pubhint" class="hintbtn opener">hint for this chamber</button></div>
+
+  <div id="stages"></div>
+
+  <form id="gate" autocomplete="off" spellcheck="false">
+    <input id="phrase" type="text" placeholder="phrase" aria-label="phrase" autocapitalize="off">
+    <button type="submit">ENTER</button>
+  </form>
+  <div id="msg" role="status" aria-live="polite"></div>
+
+  <footer><button id="reset" type="button">forget this browser's progress</button></footer>
+</main>
+<script src="blobs.js"></script>
+<script src="noumenon.js"></script>
+</body>
+</html>
