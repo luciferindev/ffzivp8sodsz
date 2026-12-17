@@ -30,27 +30,11 @@
 
   const G = window.NOUMENON, $ = id => document.getElementById(id);
   const stages = $("stages"), form = $("gate"), input = $("phrase"), msg = $("msg");
-  const KEYS = "noumenon2.keys", HINTS = "noumenon2.hints";
+  const KEYS = "noumenon2.keys";
   const held = {}, opened = new Set();
   let busy = false;
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-
-  function hintBox(id, hints) {
-    const box = document.createElement("div"); box.className = "hints";
-    const list = document.createElement("ol"); const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "hintbtn";
-    const state = () => load(HINTS, "{}");
-    const draw = () => {
-      const n = Math.min(state()[id] || 0, hints.length); list.innerHTML = "";
-      for (let i = 0; i < n; i++) { const li = document.createElement("li"); li.textContent = hints[i]; list.appendChild(li); }
-      btn.textContent = n >= hints.length ? "no more hints" : "hint " + (n + 1) + " of " + hints.length;
-      btn.disabled = n >= hints.length;
-    };
-    btn.addEventListener("click", () => { const s = state(); s[id] = (s[id] || 0) + 1; save(HINTS, s); draw(); });
-    box.appendChild(list); box.appendChild(btn); draw(); return box;
-  }
-
 
   // ---- the Clerk's seal: T sequential squarings mod n in a Web Worker, with checkpoints
   const SEALK = "noumenon2.seal";
@@ -109,7 +93,6 @@
       p.files.forEach(f => { const a = document.createElement("a"); a.href = urls[f.name]; a.download = f.name; a.textContent = "\u2193 " + f.name; dl.appendChild(a); });
       sec.appendChild(dl);
     }
-    if (p.hints && p.hints.length) sec.appendChild(hintBox(id, p.hints));
     stages.appendChild(sec);
     return sec;
   }
@@ -154,20 +137,6 @@
     else { say("nothing happens.", "bad"); form.classList.add("shake"); setTimeout(() => form.classList.remove("shake"), 400); }
   });
 
-  const pubBtn = $("pubhint"), pubBox = $("pubhints");
-  let pubHints = null;
-  pubBtn.addEventListener("click", async () => {
-    if (!pubHints) {
-      pubBtn.disabled = true;
-      const p = await openBlob(G.pub, ["the veil"], G.iter);
-      pubHints = (p && p.hints) || []; pubBtn.disabled = false;
-      pubBox.appendChild(hintBox("c1", pubHints));
-      pubBtn.style.display = "none";
-      if (!load(HINTS, "{}").c1) pubBox.querySelector(".hints .hintbtn").click();
-    }
-  });
-  if (load(HINTS, "{}").c1) pubBtn.click();
-
   (async function resume() {
     const saved = load(KEYS, "[]");
     if (!saved.length) return;
@@ -176,5 +145,5 @@
     busy = false; say("", ""); window.scrollTo(0, 0);
   })();
 
-  $("reset").addEventListener("click", () => { try { localStorage.removeItem(KEYS); localStorage.removeItem(HINTS); localStorage.removeItem(SEALK); } catch (e) {} location.reload(); });
+  $("reset").addEventListener("click", () => { try { localStorage.removeItem(KEYS); localStorage.removeItem(SEALK); } catch (e) {} location.reload(); });
 })();
